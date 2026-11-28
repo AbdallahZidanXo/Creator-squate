@@ -1,0 +1,5 @@
+platform,content_id,title,published_at,views,likes,comments,shares
+youtube,csv_y1,Intro video,2026-10-01,12000,800,60,0
+tiktok,csv_t1,Dance trend,2026-10-05,250000,21000,900,1500
+instagram,csv_i1,Reel one,2026-10-09,"1.2K",150,12,3
+facebook,csv_f1,Post one,2026-10-10,-5,10,2,1

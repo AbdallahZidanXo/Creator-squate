@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Dashboard — Creator Square{% endblock %}
+{% block content %}<section class="dash">
+<div class="bar"><div><h2>Your performance</h2><span class="mut">Powered by the Gold layer{% if acc.values()|selectattr('mode','equalto','demo')|list %} &middot; <b class="warn">demo data</b>{% endif %}</span></div>
+<div class="row"><div class="pills" id="plat"><button data-p="all" class="on">All</button>{% for k in acc %}<button data-p="{{ k }}">{{ P[k].name }}</button>{% endfor %}</div>
+<select id="days"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option><option value="0">All time</option></select>
+<form method="post" action="{{ url_for('sync_route', p='all') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn sm">Refresh data</button></form></div></div>
+
+<div class="kpis stagger" id="kpis">
+  <div class="kpi glass skel skel-kpi"></div>
+  <div class="kpi glass skel skel-kpi"></div>
+  <div class="kpi glass skel skel-kpi"></div>
+  <div class="kpi glass skel skel-kpi"></div>
+  <div class="kpi glass skel skel-kpi"></div>
+</div>
+
+<div class="grid-c stagger" id="charts">
+  <div class="card glass tilt wide"><div class="ch"><h3>Views over time</h3><span>Daily views per platform</span></div><div class="cv"><div class="skel skel-chart" id="sk-cViews"></div><canvas id="cViews" style="display:none"></canvas></div></div>
+  <div class="card glass tilt"><div class="ch"><h3>Views share</h3><span>Total views by platform</span></div><div class="cv"><div class="skel skel-chart" id="sk-cShare"></div><canvas id="cShare" style="display:none"></canvas></div></div>
+  <div class="card glass tilt wide"><div class="ch"><h3>Followers growth</h3><span>Audience size over time</span></div><div class="cv"><div class="skel skel-chart" id="sk-cFol"></div><canvas id="cFol" style="display:none"></canvas></div></div>
+  <div class="card glass tilt"><div class="ch"><h3>Engagement rate %</h3><span>(Likes + comments) / views</span></div><div class="cv"><div class="skel skel-chart" id="sk-cEng"></div><canvas id="cEng" style="display:none"></canvas></div></div>
+  <div class="card glass tilt full"><div class="ch"><h3>Insights</h3><span>Generated from your data</span></div><ul id="ins" class="ins"><li class="skel skel-line"></li><li class="skel skel-line"></li><li class="skel skel-line short"></li></ul></div>
+</div>
+
+<div class="card glass"><div class="ch"><h3>Platform comparison</h3><span>Side-by-side performance</span></div><div class="tw"><table id="tPlat"></table></div></div>
+<div class="card glass"><div class="ch"><h3>Top-performing content</h3><span>Ranked by views</span></div><div class="tw"><table id="tTop"></table></div></div>
+{% if dq %}<p class="mut dq">Data quality (last run): {{ dq.rows_in }} raw rows &rarr; {{ dq.rows_clean }} clean, {{ dq.rows_rejected }} rejected, {{ dq.rows_duplicate }} duplicates merged. <a href="{{ url_for('pipeline') }}">See exactly what was cleaned &rarr;</a></p>{% endif %}
+</section>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>const COLORS={{ COLORS|tojson }},NAMES={{ NAMES|tojson }};</script><script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

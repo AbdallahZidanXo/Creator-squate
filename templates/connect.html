@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Connect accounts{% endblock %}
+{% block content %}<section class="sec"><h2>Connect your platforms</h2>
+<p class="mut">Authorize each platform with its official login. Platforms without API keys in <code>.env</code> can run on demo data.</p>
+<div class="grid2">{% for k,c in P.items() %}{% set a = acc.get(k) %}
+<div class="card glass" style="--c:{{ c.color }}"><div class="dot"></div><h3>{{ c.name }}</h3>
+{% if a %}<p class="ok">Connected{% if a.mode == 'demo' %} (demo data){% elif a.mode == 'public' %} (public data){% endif %}{% if a.display_name %} as {{ a.display_name }}{% endif %}<br><span class="mut">Last sync: {{ a.last_sync or 'never' }}</span></p>
+<div class="row"><form method="post" action="{{ url_for('sync_route', p=k) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn sm">Sync now</button></form>
+<form method="post" action="{{ url_for('disconnect', p=k) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn sm ghost">Disconnect</button></form></div>
+{% else %}<p class="mut">{% if live[k] %}API keys detected. Ready to authorize.{% else %}No API keys yet.{% endif %}</p>
+<div class="row">{% if live[k] %}<form method="post" action="{{ url_for('connect_start', p=k) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn sm">Connect {{ c.name }}</button></form>{% endif %}
+{% if allow_demo %}<form method="post" action="{{ url_for('connect_start', p=k) }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="mode" value="demo"><button class="btn sm ghost">Use demo data</button></form>{% endif %}</div>{% endif %}{% if k == 'youtube' and yt_key and (not a or a.mode == 'demo') %}<form method="post" action="{{ url_for('connect_youtube_public') }}" class="row" style="margin-top:12px"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="ref" placeholder="@channelname or channel URL" required style="width:220px;margin:0"><button class="btn sm">Connect with API key</button></form><p class="mut" style="font-size:12.5px;margin:8px 0 0">Public data only: subscribers, views, likes, comments. No revenue.</p>{% endif %}</div>{% endfor %}</div>
+<div class="card glass" style="margin-top:22px"><h3>Import a CSV</h3><p class="mut">Columns: platform, content_id, title, published_at, views, likes, comments, shares</p>
+<form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="file" name="file" accept=".csv" required><button class="btn sm">Upload</button></form></div>
+{% if acc %}<div class="row" style="margin-top:22px"><a class="btn" href="{{ url_for('dashboard') }}">Open dashboard</a></div>{% endif %}
+</section>{% endblock %}

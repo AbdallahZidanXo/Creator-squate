@@ -1,0 +1,93 @@
+{% extends "base.html" %}{% block bg %}hero{% endblock %}
+{% block title %}Creator Square — Real growth across every platform{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-t">
+    <span class="pill">All your platforms. One square.</span>
+    <h1>Know your <em>real</em> growth across YouTube, Facebook, Instagram &amp; TikTok</h1>
+    <p>Connect your accounts, and Creator Square pulls, cleans and models your data into one live dashboard: views, followers, engagement, top content and revenue.</p>
+    <div class="row">
+      <a class="btn" href="{{ url_for('register') }}">Create free account</a>
+      <a class="btn ghost" href="{{ url_for('login') }}">Login</a>
+    </div>
+  </div>
+  <div class="scene cube-scene">
+    <div class="cube">
+      <div class="face f1"><i>YouTube</i></div>
+      <div class="face f2"><i>Facebook</i></div>
+      <div class="face f3"><i>Instagram</i></div>
+      <div class="face f4"><i>TikTok</i></div>
+      <div class="face f5"><i>Creator<br>Square</i></div>
+      <div class="face f6"><i>Analytics</i></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>What you actually get</h2>
+  <div class="grid3 stagger">
+    <div class="card glass tilt"><h3>One live dashboard</h3><p>Followers, views, likes, comments, engagement — all platforms side by side. Filter by 7 / 30 / 90 days or all time.</p></div>
+    <div class="card glass tilt"><h3>Top content ranked</h3><p>Your best videos and posts ranked by views and engagement so you know what to make more of.</p></div>
+    <div class="card glass tilt"><h3>Plain-language insights</h3><p>Short takeaways from your data: which platform is growing, where engagement is strong or weak.</p></div>
+    <div class="card glass tilt"><h3>Platform comparison</h3><p>See which network brings the audience and which one converts attention into interaction.</p></div>
+    <div class="card glass tilt"><h3>Clean history</h3><p>Every sync is stored. Change the date range anytime and trust the numbers stay consistent.</p></div>
+    <div class="card glass tilt"><h3>Private by design</h3><p>OAuth only. We read the metrics you allow. Nothing is posted, sold, or shared.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>How it works in practice</h2>
+  <div class="grid3 stagger">
+    <div class="card glass tilt"><h3>1. Connect</h3><p>Authorize YouTube, Facebook, Instagram or TikTok with official login. Or start with demo data / CSV.</p></div>
+    <div class="card glass tilt"><h3>2. Sync</h3><p>Raw responses go to Bronze, get cleaned into Silver, then modeled into Gold for the dashboard.</p></div>
+    <div class="card glass tilt"><h3>3. Decide</h3><p>Pick a platform or “All”, choose a date range, and act on what’s growing and what’s not.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Built on a real data pipeline</h2>
+  <p class="mut" style="margin:-4px 0 14px;max-width:560px">Most tools show numbers. We show the path from the API to the number — and what was fixed or rejected.</p>
+  <div class="layers stagger">
+    <div class="layer tilt b"><h3>Bronze</h3><p>Raw API responses stored exactly as received. Full audit trail.</p></div>
+    <div class="layer tilt s"><h3>Silver</h3><p>Cleaned, typed, de-duplicated. Invalid rows rejected with reasons.</p></div>
+    <div class="layer tilt g"><h3>Gold</h3><p>Star schema + views that power the live dashboard.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>What “cleaned” actually means</h2>
+  <div class="card glass">
+    <div class="tw"><table class="ct">
+      <tr><th>Raw (Bronze)</th><th></th><th>After cleaning (Silver)</th><th>Rule</th></tr>
+      <tr><td class="mono">views: "1.2K"</td><td>&rarr;</td><td class="mono ok">1200</td><td>Text numbers become real numbers</td></tr>
+      <tr><td class="mono">views: -5</td><td>&rarr;</td><td class="mono" style="color:#ff7a7a">rejected</td><td>Negative values are invalid</td></tr>
+      <tr><td class="mono">"05/10/2026" · 1760000000</td><td>&rarr;</td><td class="mono ok">2026-10-05</td><td>All dates use one format</td></tr>
+      <tr><td class="mono">title: "  Intro video  " · ""</td><td>&rarr;</td><td class="mono ok">"Intro video" · "Untitled"</td><td>Spaces trimmed, empty titles named</td></tr>
+      <tr><td class="mono">likes: null</td><td>&rarr;</td><td class="mono ok">0</td><td>Missing values filled</td></tr>
+      <tr><td class="mono">same video sent twice</td><td>&rarr;</td><td class="mono ok">1 row</td><td>Duplicates merged, latest wins</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Platforms you can connect</h2>
+  <div class="grid2 stagger">
+    <div class="card glass tilt"><h3>YouTube</h3><p>Subscribers, views, likes, comments. Public data via API key or full OAuth. Revenue when available.</p></div>
+    <div class="card glass tilt"><h3>Facebook &amp; Instagram</h3><p>Page / account metrics and content performance through official Graph login.</p></div>
+    <div class="card glass tilt"><h3>TikTok</h3><p>Followers, video views and engagement when the platform app is connected.</p></div>
+    <div class="card glass tilt"><h3>CSV import</h3><p>Upload platform, content_id, title, published_at, views, likes, comments, shares.</p></div>
+  </div>
+</section>
+
+<section class="sec" style="text-align:center;padding:28px 0 12px">
+  <h2 style="margin-bottom:10px">Ready to see the real picture?</h2>
+  <p class="mut" style="max-width:420px;margin:0 auto 20px">Create a free account, connect one platform (or use demo data), and open the dashboard in under two minutes.</p>
+  <div class="row" style="justify-content:center">
+    <a class="btn" href="{{ url_for('register') }}">Create free account</a>
+    <a class="btn ghost" href="{{ url_for('login') }}">Login</a>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}{% endblock %}

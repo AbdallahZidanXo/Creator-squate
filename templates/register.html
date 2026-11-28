@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Register{% endblock %}
+{% block content %}<div class="auth glass"><h2>Create your account</h2>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label>
+<label>Password (6+ chars)<input name="password" type="password" minlength="6" required></label>
+<button class="btn">Sign up</button></form><p class="mut">Have an account? <a href="{{ url_for('login') }}">Login</a></p></div>{% endblock %}

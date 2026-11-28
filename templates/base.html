@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Creator Square{% endblock %}</title>
+<meta name="description" content="Creator Square unifies YouTube, Facebook, Instagram and TikTok analytics into one live dashboard with a real bronze–silver–gold data pipeline.">
+<meta property="og:title" content="Creator Square">
+<meta property="og:description" content="Know your real growth across YouTube, Facebook, Instagram & TikTok — one dashboard, real data pipeline.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070b12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2300d4aa'/%3E%3Cstop offset='1' stop-color='%23ff6b4a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070b12'/%3E%3Crect x='7' y='7' width='18' height='18' rx='4' transform='rotate(45 16 16)' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-bg="{% block bg %}soft{% endblock %}">
+<canvas id="bg"></canvas>
+<nav class="nav glass">
+  <a class="logo" href="{{ url_for('home') }}"><span class="logo-cube"></span>Creator<b>Square</b></a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="nav-r" id="navLinks">
+    {% if user_name %}
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('connect') }}">Connect</a>
+      <a href="{{ url_for('pipeline') }}">Pipeline</a>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Logout ({{ user_name }})</button></form>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a class="btn sm" href="{{ url_for('register') }}">Get started</a>
+    {% endif %}
+    <button class="theme-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle light/dark">
+      <span class="ti sun">☀</span><span class="ti moon">☾</span>
+    </button>
+  </div>
+</nav>
+{% with m = get_flashed_messages() %}{% if m %}<div class="flash">{% for x in m %}<div class="glass">{{ x }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

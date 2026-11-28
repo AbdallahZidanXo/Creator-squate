@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Data pipeline — Creator Square{% endblock %}
+{% block content %}<section class="dash"><div class="bar"><div><h2>Your data pipeline</h2><span class="mut">What happened to your data between the platform and the dashboard</span></div>
+<a class="btn sm ghost" href="{{ url_for('dashboard') }}">Back to dashboard</a></div>
+{% if not dq %}
+<div class="empty card glass">
+  <div class="empty-icon">⬡</div>
+  <h3>No pipeline data yet</h3>
+  <p>Connect a platform and run a sync. The bronze → silver → gold steps will show up here with exact counts and what was cleaned.</p>
+  <a class="btn sm" href="{{ url_for('connect') }}">Connect a platform</a>
+</div>
+{% else %}
+<div class="flow stagger">
+ <div class="stage b glass"><small>BRONZE &middot; raw</small><b>{{ dq.rows_in }}</b><p>rows stored exactly as received</p>
+  <p class="mut">{% for s in src %}{{ s.source }}: {{ s.n }}{% if not loop.last %} &middot; {% endif %}{% endfor %}</p></div>
+ <div class="arrow">cleaning</div>
+ <div class="stage s glass"><small>SILVER &middot; clean</small><b>{{ dq.rows_clean }}</b><p>valid, typed, unique rows</p>
+  <p><span class="eg l">{{ dq.rows_rejected }} rejected</span> <span class="eg m">{{ dq.rows_duplicate }} duplicates merged</span></p></div>
+ <div class="arrow">modeling</div>
+ <div class="stage g glass"><small>GOLD &middot; star schema</small><b>{{ gold[3][1] + gold[4][1] }}</b><p>fact rows feeding the dashboard</p>
+  <p class="mut">{% for n,c in gold %}{{ n }}: {{ c }}{% if not loop.last %} &middot; {% endif %}{% endfor %}</p></div></div>
+<div class="card glass"><div class="ch"><h3>What the cleaning step fixed</h3><span>Each rule, how many times it was applied, and examples (raw &rarr; clean)</span></div>
+{% if fixes %}<div class="tw"><table><tr><th>Rule</th><th>Times</th><th>Examples (raw &rarr; clean)</th></tr>
+{% for rule, f in fixes.items() %}<tr><td>{{ rule }}</td><td class="num">{{ f.n }}</td><td class="mono">{% for a,b in f.ex %}<span class="ex">{{ a }} <i>&rarr;</i> {{ b }}</span>{% endfor %}</td></tr>{% endfor %}</table></div>
+{% else %}<p class="mut">Nothing needed fixing. The raw data was already clean.</p>{% endif %}</div>
+<div class="card glass"><div class="ch"><h3>Rows that were rejected</h3><span>Invalid rows never reach Silver or Gold (showing up to 50)</span></div>
+{% if rejects %}<div class="tw"><table><tr><th>Platform</th><th>Type</th><th>Why it was rejected</th><th>Raw data</th></tr>
+{% for r in rejects %}<tr><td>{{ r.platform }}</td><td>{{ r.kind }}</td><td>{{ r.reason }}</td><td class="mono">{{ r.payload }}</td></tr>{% endfor %}</table></div>
+{% else %}<p class="mut">No rows were rejected.</p>{% endif %}</div>{% endif %}</section>{% endblock %}

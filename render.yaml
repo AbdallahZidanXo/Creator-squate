@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: creator-square
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENABLE_DEFAULT_USER
+        value: "0"
+      - key: REQUIRE_VERIFY
+        value: "1"
+      - key: BASE_URL
+        sync: false   # paste your https://xxx.onrender.com link after the first deploy
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
